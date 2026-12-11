@@ -44,9 +44,9 @@ On Team and Enterprise plans an Owner adds the connector under **Organization se
 3. Under **Connection**, choose the public endpoint and enter the server address above, including `/mcp`.
 4. Choose **No authentication** for search only, or **OAuth** to use your Timo candidate account or your employer account.
 5. Review the notice, confirm and click **Create as a plugin**.
-6. Install the plugin, start a new conversation, type `@` and select TimoScout.
+6. Install the plugin and start a new conversation. Choose **Work** as the chat type, because Work chats can use your connected plugins, then type `@` and select TimoScout.
 
-Your account or workspace settings decide whether you can add a custom MCP server. Source: [Connect to ChatGPT](https://developers.openai.com/plugins/deploy/connect-chatgpt).
+If Work is not available in your interface, use [OpenAI's connection guide](https://developers.openai.com/plugins/quickstart) to check access for your account. Your account or workspace settings decide whether you can add a custom MCP server. Source: [Connect to ChatGPT](https://developers.openai.com/plugins/deploy/connect-chatgpt).
 
 ### Claude Code
 
@@ -105,7 +105,7 @@ Sources: [Add and manage MCP servers in VS Code](https://code.visualstudio.com/d
 
 ### Any other MCP client
 
-Use the server address with the Streamable HTTP transport. No headers are needed for search.
+Use the server address with the Streamable HTTP transport. No headers are needed for search. For account tools, the client registers itself on `www.timoscout.com` with OAuth 2.0 dynamic client registration and signs in with PKCE. Client ID metadata documents are not supported. An app on your own device finishes sign-in on a local address (`http://localhost` or `http://127.0.0.1`, on any port).
 
 ## Tools
 
@@ -135,7 +135,15 @@ These six tools need no account.
 | `sort` | relevance, newest, or pay (sorts by disclosed salary) |
 | `limit`, `offset` | Page size up to 25 and the starting position |
 
-With a Timo candidate account connected, further tools let a candidate get an employer's application link, apply to jobs that accept applications through TimoScout, list applications and withdraw one. Employers with an approved account can post a job, list their jobs and close a vacancy (submitted applications are reviewed on the TimoScout website). Publishing or closing a job, submitting an application, and withdrawing an application each show a preview and wait for your confirmation.
+## Accounts
+
+Nine more tools need an account. Your assistant signs you in with OAuth 2.0 on `www.timoscout.com` (dynamic client registration with PKCE) when it first needs one of them.
+
+- **Candidates** use a Timo candidate account, created at the [Timo Jobs signup page](https://portal.timolabs.dev/join/jobs). A candidate can get an employer's application link, apply to jobs that accept applications through TimoScout, list applications and withdraw one.
+- **Employers** use an approved employer account, registered at [TimoScout for employers](https://www.timoscout.com/employers/register). An employer can post a job located in the United States, United Kingdom, Canada, UAE or Saudi Arabia, list their jobs and close a vacancy. Submitted applications are reviewed on the TimoScout website.
+- `get_account_context` is used by both candidate and employer connections. It shows which account is connected and what it can do.
+
+Publishing or closing a job, submitting an application, and withdrawing an application each show a preview and wait for your confirmation.
 
 ## How search works
 
@@ -148,6 +156,7 @@ With a Timo candidate account connected, further tools let a candidate get an em
 ## What to keep in mind
 
 - Salary ranges appear only when the employer discloses them in the job posting. TimoScout does not estimate salaries or convert between currencies, and most career-site postings do not state the salary period.
+- A posted job can state its salary range in USD, GBP, CAD, EUR, AED or SAR. A minimum-salary search compares ranges in USD, GBP, CAD or EUR only, so a salary stated in AED or SAR shows on the job but is not matched by that filter.
 - Work arrangement (remote, hybrid, or on-site) reflects what the employer states in the posting. Many postings omit this field, and a remote label does not guarantee worldwide hiring eligibility.
 - Seniority and role reflect TimoScout's classification of the job title and do not represent a verified employer requirement.
 - Career-site postings stay listed for up to 30 days after the employer posted them and are checked daily; a job can still close between daily checks, so open the job page to confirm before applying. Job links employers add on the website stay listed for 30 days, and jobs accepting TimoScout applications stay open until closed or their closing date.
