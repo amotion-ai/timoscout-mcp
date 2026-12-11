@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.timoscout/ai-jobs",
+  "title": "TimoScout",
+  "description": "Search AI jobs in 67 countries from employer career sites, plus roles posted on TimoScout.",
+  "version": "0.2.0",
+  "websiteUrl": "https://www.timoscout.com",
+  "repository": {
+    "url": "https://github.com/amotion-ai/timoscout-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://mcp.timoscout.com/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.timoscout.com/mcp"
+    }
+  ]
+}
