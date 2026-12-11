@@ -145,6 +145,8 @@ Nine more tools need an account. Your assistant signs you in with OAuth 2.0 on `
 
 Publishing or closing a job, submitting an application, and withdrawing an application each show a preview and wait for your confirmation.
 
+Applications are deleted 90 days after the job closes or expires, and withdrawing an application deletes the resume, cover note and answers stored on TimoScout; it cannot recall copies the employer has already received.
+
 ## How search works
 
 - Words match whole words only. "intern" does not match "internal".
